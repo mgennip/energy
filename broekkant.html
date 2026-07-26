@@ -133,13 +133,13 @@ const el = {
 };
 
 // ================= MQTT =================
-const client = mqtt.connect("wss://test.mosquitto.org:8081/mqtt", {
+const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt", {
     reconnectPeriod: 2000
 });
 
 client.on("connect", () => {
     console.log("MQTT connected");
-    client.subscribe("huis/#");
+    client.subscribe("huis2/#");
 });
 
 client.on("error", (e) => {
@@ -158,51 +158,51 @@ client.on("message", (topic, message) => {
 
     switch (topic) {
 
-        case "huis/net":
+        case "huis2/net":
             energy.net = value;
             el.net.textContent = Math.abs(value) + " W";
             break;
 
-        case "huis/battery1":
+        case "huis2/battery1":
             energy.battery = value;
             el.battery.textContent = Math.abs(value) + " W";
             break;
 			
-        case "huis/battery2":
+        case "huis2/battery2":
             energy.battery2 = value;
             el.battery2.textContent = Math.abs(value) + " W";
             break;
 
-        case "huis/solar":
+        case "huis2/solar":
             energy.solar = value;
             el.solar.textContent = Math.round(value) + " W";
             break;
 
-        case "huis/solar/opwek":
+        case "huis2/solar/opwek":
             el.solarKwh.textContent = (value / 1).toFixed(0) + " kWh";
             break;
 
-        case "huis/house":
+        case "huis2/house":
             energy.house = value;
             el.house.textContent = Math.abs(value) + " W";
             break;
 
-        case "huis/ev":
+        case "huis2/ev":
             energy.ev = value;
             el.ev.textContent = Math.round(value) + " W";
             break;
 			
-        case "huis/ev/charge":
+        case "huis2/ev/charge":
             energy.evCharge = value;
             el.evCharge.textContent = Math.round(value) + " %";
             break;
 
-        case "huis/battery1/charge":
+        case "huis2/battery1/charge":
 		    energy.battCharge = value;
             el.battCharge.textContent = value + " %";
             break;
 			
-        case "huis/battery2/charge":
+        case "huis2/battery2/charge":
 		    energy.battCharge2 = value;
             el.battCharge2.textContent = value + " %";
             break;
